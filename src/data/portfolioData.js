@@ -2,6 +2,7 @@ export const PERSONAL_INFO = {
   name: 'Govind Raj',
   role: 'Full Stack Developer | Software Developer',
   location: 'Ernakulam, Kerala, India',
+  profileImage: '/profile.jpg',
   email: '', // Configurable: add your email address here (e.g. 'govind@example.com')
   resumeUrl: '', // Configurable: add your resume PDF path (e.g. '/Govind_Raj_Resume.pdf')
   linkedin: 'https://www.linkedin.com/in/govind-raj-a01757316/',

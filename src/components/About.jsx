@@ -147,15 +147,37 @@ export default function About() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="glass relative h-[360px] w-full overflow-hidden rounded-3xl sm:h-[420px]">
+            <div className="glass relative flex h-[400px] w-full flex-col items-center justify-center overflow-hidden rounded-3xl sm:h-[440px]">
               <div className="pointer-events-none absolute inset-0 bg-radial-glow opacity-70" />
-              <Canvas camera={{ position: [0, 0, 5.4], fov: 45 }} gl={{ antialias: true, alpha: true }}>
-                <ambientLight intensity={0.6} />
-                <directionalLight position={[4, 5, 4]} intensity={1.6} color="#93c5fd" />
-                <pointLight position={[-4, -2, 3]} intensity={1.2} color="#22d3ee" />
-                <AstrolabeCore />
-              </Canvas>
-              <div className="pointer-events-none absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white/10 bg-[#07080d]/70 px-4 py-3 backdrop-blur-md">
+              <div className="pointer-events-none absolute inset-0 opacity-65">
+                <Canvas camera={{ position: [0, 0, 5.4], fov: 45 }} gl={{ antialias: true, alpha: true }}>
+                  <ambientLight intensity={0.6} />
+                  <directionalLight position={[4, 5, 4]} intensity={1.6} color="#93c5fd" />
+                  <pointLight position={[-4, -2, 3]} intensity={1.2} color="#22d3ee" />
+                  <AstrolabeCore />
+                </Canvas>
+              </div>
+
+              {/* Profile portrait centered over the 3D Astrolabe */}
+              <div className="relative z-10 -mt-10 flex flex-col items-center">
+                <div className="rounded-full bg-gradient-to-tr from-cyan-400 via-blue-500 to-violet-600 p-[3px] shadow-[0_0_45px_rgba(34,211,238,0.3)]">
+                  <div className="h-44 w-44 overflow-hidden rounded-full bg-white ring-4 ring-[#07080d]/90 sm:h-52 sm:w-52">
+                    <img
+                      src={PERSONAL_INFO.profileImage}
+                      alt={PERSONAL_INFO.name}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <p className="mt-4 font-display text-lg font-semibold tracking-tight text-white">
+                  {PERSONAL_INFO.name}
+                </p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300/90">
+                  Full Stack Developer
+                </p>
+              </div>
+
+              <div className="pointer-events-none absolute bottom-5 left-5 right-5 z-10 flex items-center justify-between rounded-2xl border border-white/10 bg-[#07080d]/80 px-4 py-3 backdrop-blur-md">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-cyan-400">
                     Focus
